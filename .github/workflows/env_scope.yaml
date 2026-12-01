@@ -13,11 +13,18 @@ jobs:
     steps:
       - name: Print environment variable
         run: echo "Name is ${{ env.name }}"
-
   job2:
     runs-on: ubuntu-latest
     env:
       stage: staged_process
     steps:
+      
       - name: Print environment variable
-        run: echo "Status is ${{ env.stage }}"
+        run: echo "status is ${{ env.stage }}"
+  job3:
+    runs-on: ubuntu-latest
+    steps:
+       - name: Print environment variable
+      env:
+        stage: stage_completed
+        run: echo "status is ${{ env.stage }}"
