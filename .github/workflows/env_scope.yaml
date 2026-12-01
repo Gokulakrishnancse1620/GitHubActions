@@ -1,12 +1,15 @@
-name:env_scope
+
+name: env_scope
+
 on:
   workflow_dispatch:
+
 env:
-  name:Gokul
+  name: Gokul
 
 jobs:
   job1:
-    runs-on:ubuntu-latest
+    runs-on: ubuntu-latest
     steps:
-      runs:|
-      echo "Name is $name"
+      - name: Print environment variable
+        run: echo "Name is ${{ env.name }}"
