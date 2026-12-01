@@ -1,0 +1,17 @@
+
+name: contexts
+
+on:
+  workflow_dispatch:
+
+jobs:
+  context-explore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: github-contexts
+        env:
+          GITHUB_CONTEXTS: ${{ toJSON(github) }}
+          RUNNER_CONTEXTS: ${{ toJSON(runner) }}
+        run: |
+          echo "$GITHUB_CONTEXTS"
+          echo "$RUNNER_CONTEXTS"
